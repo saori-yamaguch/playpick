@@ -1,0 +1,171 @@
+:root{
+  --pp-bg:#0b1020;         /* ほぼ黒に近いネイビー */
+  --pp-bg-subtle:#131c33;  /* サブ背景 */
+  --pp-indigo:#3940ff;     /* ネオインディゴ */
+  --pp-lime:#a9ff3a;       /* ライムアクセント */
+  --pp-text:#e6e8ef;
+}
+
+body{ font-family: "Montserrat","Noto Sans JP",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"; background:#0a0e1a; color:var(--pp-text); }
+
+.bg-dark-pp{ background:#0f1529 !important; }
+.bg-dark-pp-subtle{ background:var(--pp-bg-subtle) !important; }
+.text-lime-pp{ color:var(--pp-lime) !important; }
+.bg-lime-pp{ background:var(--pp-lime) !important; color:#0b1020 !important; }
+.btn-lime-pp{ background:var(--pp-lime); color:#0b1020; border:0; }
+.btn-lime-pp:hover{ 
+    filter:brightness(0.95);
+    color:#fff;
+}
+
+.brand-gradient{
+  background: linear-gradient(90deg, #c5ff5a, #6cffb7);
+  -webkit-background-clip: text; background-clip:text; color:transparent;
+}
+
+.hero-pp{
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(169,255,58,0.20), transparent 60%),
+    radial-gradient(1000px 400px at 90% 10%, rgba(57,64,255,0.25), transparent 60%),
+    linear-gradient(180deg, #0b1020 0%, #0a0e1a 100%);
+}
+
+.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+}
+
+.card-pp{ background:#0f162b; border:1px solid rgba(255,255,255,0.08); }
+.card-pp .form-label{ color:#c9cede; }
+.form-control, .form-select{
+  background:#0c1224; color:#e6e8ef; border:1px solid rgba(255,255,255,0.12);
+}
+.form-control:focus, .form-select:focus{ border-color: var(--pp-lime); box-shadow:none; }
+.form-range::-webkit-slider-thumb{ background:var(--pp-lime); }
+.form-range::-moz-range-thumb{ background:var(--pp-lime); }
+
+.step-pp{ padding:1rem; border-radius:1rem; background:#0f162b; border:1px dashed rgba(255,255,255,0.1); color:#c9cede; }
+
+.hover-lift{ transition: transform .2s ease, box-shadow .2s ease; }
+.hover-lift:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+
+/* カード画像を中央に配置＆元サイズ維持 */
+/* 画像用ラッパー（中央寄せ＋余白確保） */
+.card-img-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;                 /* 周囲の空白 */
+  background-color: #fff;     /* 空白部分の背景色 */
+  border-radius: 0.5rem 0.5rem 0 0; /* 上部分だけ角丸 */
+}
+
+/* 画像自体の調整 */
+.card-img-centered {
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+/* チェックボックス */
+.form-check {
+  background-color: #0f162b;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.form-check:hover {
+  background-color: rgba(169,255,58,0.05);
+  border-color: var(--pp-lime);
+}
+
+.form-check-input {
+  cursor: pointer;
+}
+
+.form-check-label {
+  cursor: pointer;
+}
+
+
+/* 「ジャンル」欄の補足テキストを読みやすく */
+.form-text {
+  padding: 0.25rem 0.5rem;        /* 文字の周りに余白 */
+  border-radius: 0.25rem;         /* 角丸 */
+  color: #fff;                    /* 白文字でくっきり */
+}
+
+/* セクション見出し（あなたの条件を入力） */
+h2.fw-bold {
+  color: #fff;                    /* 白文字 */
+  padding: 0.5rem 0.75rem;        /* 余白を付ける */
+}
+
+#how h2.h4.fw-bold {
+  color: #0b1020; /* ダークネイビー文字 */
+  padding: 0.5rem 0.75rem;
+}
+
+#finder .bg-dark-pp-subtle {
+  padding: 2rem;
+}
+
+#finder ul li {
+  line-height: 1.6;
+}
+
+.form-check-label {
+  cursor: pointer;
+  color: #fff; /* ★ 追加: 白文字に変更して背景と被らないように */
+}
+
+.slider-value {
+  color: #fff;  /* 背景に埋もれない白色 */
+  font-weight: 600; /* 少し強調 */
+}
+
+/* 評価基準の説明を読みやすくする */
+.criteria-explainer dl {
+  margin: 0;
+}
+
+.criteria-explainer dt {
+  font-size: 0.95rem;
+}
+
+.criteria-explainer dd {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* 評価基準の説明を読みやすくする */
+.criteria-explainer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+
+.criteria-explainer dl {
+  margin: 0;
+}
+
+.criteria-explainer dt {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(169,255,58,0.08); /* ライム系の淡い背景 */
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.criteria-explainer dd {
+  margin: 0.25rem 0 0.75rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #c9cede;
+}

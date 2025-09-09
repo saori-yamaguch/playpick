@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}PlayPick – 迷わず見つかる、最高のゲーム。{% endblock %}
+
+{% block content %}
+<section class="hero-pp text-light">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h1 class="display-5 fw-bold lh-sm">迷わず見つかる、<br class="d-none d-md-inline">最高のゲーム。</h1>
+        <p class="lead text-white-50 mt-3">
+          ジャンル・デバイス・好みの指標を選ぶだけ。<br>
+          あなたに合う上位5作品を、サクッとレコメンドします。
+        </p>
+        <div class="d-flex gap-3 mt-4">
+          <a href="#finder" class="btn btn-lg btn-lime-pp fw-bold">今すぐ探す</a>
+          <a href="#how" class="btn btn-lg btn-outline-light">使い方を見る</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="glass p-4 rounded-4">
+          <div class="ratio ratio-16x9 rounded-4 bg-dark-pp-subtle d-flex align-items-center justify-content-center">
+            <div class="text-white-50">
+              <i class="bi bi-controller fs-1 d-block mb-2"></i>
+              <span>PlayPick – Recommendation Preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="finder" class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card card-pp shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold mb-3">あなたの条件を入力</h2>
+            <form method="post" id="pp-form" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                    <label class="form-label">ハードウェア</label>
+                    <select class="form-select" name="hardware" required>
+                        <option value="" selected disabled>選択してください</option>
+                        <option>PC</option>
+                        <option>Switch</option>
+                        <option>PS4</option>
+                        <option>PS5</option>
+                    </select>
+                    <div class="invalid-feedback">ハードウェアを選択してください。</div>
+                    </div>
+
+
+
+                    <!-- ジャンル選択（チェックボックス形式） -->
+                    <div class="mb-4">
+                    <label class="form-label fw-bold">ジャンル</label>
+                    <div class="row row-cols-2 row-cols-md-3 g-2">
+                        {% for genre in genres %}
+                        <div class="form-check">
+                        <input class="form-check-input" type="checkbox"
+                                name="genre"
+                                id="genre-{{ loop.index }}"
+                                value="{{ genre }}"
+                                {% if genre in selected_genres %}checked{% endif %}>
+                        <label class="form-check-label" for="genre-{{ loop.index }}">
+                            {{ genre }}
+                        </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="form-text">複数選択可能です</div>
+                    </div>
+
+
+                    <!-- 1–5 スライダー群 -->
+                    {% set sliders = [
+                    ('contents','コンテンツ量'),
+                    ('freedom','自由度'),
+                    ('sociality','ソーシャリティ'),
+                    ('BGM','BGM'),
+                    ('graphics','グラフィック'),
+                    ('empathy','感情移入'),
+                    ('threshold','敷居の低さ')
+                    ] %}
+                    {% for name,label in sliders %}
+                    <div class="col-md-6">
+                    <label class="form-label d-flex justify-content-between">
+                        <span>{{ label }} (1–5)</span>
+                        <span class="slider-value"><span id="{{ name }}Val">3</span></span>
+                    </label>
+                    <input type="range" class="form-range" name="{{ name }}" id="{{ name }}" min="1" max="5" value="3" oninput="document.getElementById('{{ name }}Val').innerText=this.value">
+                    </div>
+                    {% endfor %}
+                </div>
+
+                    <!-- サイド情報（右カラム）を全幅に変更 -->
+                    
+                
+                <div class="mt-4 text-center">
+                    <button type="submit" class="btn btn-lg btn-lime-pp fw-bold px-5">レコメンドを作成</button>
+                </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- サイド情報 -->
+      <div class="col-lg-5">
+        <div class="p-4 rounded-4 bg-dark-pp-subtle h-100">
+          <h3 class="h5 text-light mb-3">PlayPickが選ばれる理由</h3>
+          <ul class="list-unstyled text-secondary mb-0">
+            <li class="mb-2"><i class="bi bi-graph-up-arrow me-2 text-lime-pp"></i>エルボー法でクラスタ数を自動推定</li>
+            <li class="mb-2"><i class="bi bi-stars me-2 text-lime-pp"></i>類似度ベースで上位5作品を提示</li>
+            <li class="mb-2"><i class="bi bi-people me-2 text-lime-pp"></i>1人でもみんなでも楽しめる提案</li>
+          </ul>
+
+          <hr class="border-secondary my-4">
+
+          <div class="criteria-explainer">
+            <h4 class="h6 text-light mb-2">評価基準の説明</h4>
+            <dl class="text-secondary small mb-0">
+                <dt class="fw-bold text-white">コンテンツ量</dt>
+                <dd>ゲーム内で楽しめるボリュームやプレイ時間の充実度</dd>
+
+                <dt class="fw-bold text-white mt-2">自由度</dt>
+                <dd>プレイヤーの選択肢や行動の幅広さ</dd>
+
+                <dt class="fw-bold text-white mt-2">ソーシャリティ</dt>
+                <dd>協力・対戦・交流といったマルチプレイ要素</dd>
+
+                <dt class="fw-bold text-white mt-2">BGM</dt>
+                <dd>音楽やサウンド演出の魅力</dd>
+
+                <dt class="fw-bold text-white mt-2">グラフィック</dt>
+                <dd>映像表現やアートスタイルの美しさ</dd>
+
+                <dt class="fw-bold text-white mt-2">感情移入</dt>
+                <dd>物語やキャラクターへの没入感</dd>
+
+                <dt class="fw-bold text-white mt-2">敷居の低さ</dt>
+                <dd>初心者でも気軽に楽しめるプレイしやすさ</dd>
+            </dl>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="py-5 bg-body-tertiary">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-4">使い方</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="step-pp"><span class="badge rounded-pill bg-lime-pp me-2">1</span>条件を入力</div></div>
+      <div class="col-md-4"><div class="step-pp"><span class="badge rounded-pill bg-lime-pp me-2">2</span>レコメンド生成</div></div>
+      <div class="col-md-4"><div class="step-pp"><span class="badge rounded-pill bg-lime-pp me-2">3</span>上位5作品を確認</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-5">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-3">企業理念</h2>
+    <p class="text-secondary mb-0">「誰でも好きなゲームに巡り会える」。PlayPickは、20〜40代のゲームプレイヤーに向けて、迷いをなくし出会いを近づけます。</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}結果 - PlayPick{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-4 text-center">レコメンド結果（上位 5 件）</h1>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for game in cards %}
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm hover-lift">
+          <a href="{{ game.url }}" target="_blank" class="text-decoration-none text-dark">
+            <div class="card-img-wrapper">
+              <img src="{{ url_for('static', filename='images/' + game.image) }}"
+                   class="card-img-centered" alt="{{ game.title }}">
+            </div>
+            <div class="card-body d-flex flex-column justify-content-between">
+              <h3 class="h6 fw-bold mb-2">{{ game.title }}</h3>
+              
+              <!-- ★ ジャンルバッジ追加 -->
+              <p class="mb-2">
+                <span class="badge bg-lime-pp">{{ game.genre }}</span>
+              </p>
+
+              <p class="text-secondary small mb-0">{{ game.caption }}</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-5 text-center">
+      <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg">
+        <i class="bi bi-arrow-left"></i> 条件を変更して再検索
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

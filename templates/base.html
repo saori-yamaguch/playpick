@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}PlayPick – 迷わず見つかる、最高のゲーム。{% endblock %}</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Favicon (SVG データURI) -->
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%23121a2b"/><path d="M18 18h28v8H18zM18 30h20v8H18zM18 42h28v8H18z" fill="%23a9ff3a"/></svg>'>
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark-pp shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+        <!-- inline SVG ロゴ -->
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#121a2b"/>
+          <path d="M16 22h32v8H16zM16 34h22v8H16zM16 46h32v8H16z" fill="#a9ff3a"/>
+        </svg>
+        <span class="fw-bold brand-gradient">PlayPick</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">ホーム</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">使い方</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">理念</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="flex-grow-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-5 bg-dark-pp mt-5 border-top border-secondary">
+    <div class="container small text-secondary">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#121a2b"/>
+              <path d="M16 22h32v8H16zM16 34h22v8H16zM16 46h32v8H16z" fill="#a9ff3a"/>
+            </svg>
+            <span class="fw-bold text-light">PlayPick</span>
+          </div>
+          <p class="mb-0">「迷わず見つかる、最高のゲーム。」<br>誰でも好きなゲームに巡り会える世界を。</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-light">リンク</h6>
+          <ul class="list-unstyled">
+            <li><a class="link-secondary" href="{{ url_for('index') }}">トップ</a></li>
+            <li><a class="link-secondary" href="#how">使い方</a></li>
+            <li><a class="link-secondary" href="#about">理念</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-light">SNS</h6>
+          <div class="d-flex gap-3 fs-5">
+            <a class="text-secondary" href="#"><i class="bi bi-twitter-x"></i></a>
+            <a class="text-secondary" href="#"><i class="bi bi-youtube"></i></a>
+            <a class="text-secondary" href="#"><i class="bi bi-discord"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-4 mt-4 border-top border-secondary">
+        <span>&copy; {{ 2025 }} PlayPick</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
